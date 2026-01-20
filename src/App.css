@@ -1,23 +1,64 @@
 nav {
 	display: flex;
 	gap: 1rem;
-	background: #f0f0f0;
-	padding: 1rem;
-	margin-bottom: 1rem;
+	background: linear-gradient(90deg, #FF1493, #00FF7F, #FFD700, #FF69B4);
+	padding: 1.5rem;
+	margin-bottom: 2rem;
+	border: 4px dashed #000;
+	border-radius: 15px;
+	box-shadow: 5px 5px 0 #00FF00, 10px 10px 0 #FF00FF;
+	transform: skew(-2deg);
 }
+
 nav a {
 	text-decoration: none;
-	color: #333;
+	color: #000;
 	font-weight: bold;
+	font-size: 18px;
+	padding: 0.8rem 1.2rem;
+	background: #FFFF00;
+	border: 3px solid #000;
+	border-radius: 10px;
+	transition: all 0.2s;
+	display: inline-block;
+	transform: rotate(-1deg);
+	text-shadow: 2px 2px 0 #FF00FF;
 }
+
+nav a:hover {
+	background: #FF00FF;
+	transform: rotate(3deg) scale(1.1);
+	box-shadow: 3px 3px 0 #00FFFF;
+}
+
 nav a.active {
-	color: #1976d2;
+	color: #00FFFF;
+	background: #FF1493;
+	border: 3px dotted #00FF00;
+	text-shadow: 2px 2px 0 #FFFF00;
+	animation: pulse 0.5s infinite;
 }
+
+@keyframes pulse {
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(1.1); }
+}
+
 main {
-	max-width: 700px;
+	max-width: 900px;
 	margin: 0 auto;
-	background: #fff;
+	background: linear-gradient(135deg, #FFE4E1, #E0FFFF, #FFFACD);
 	padding: 2rem;
-	border-radius: 8px;
-	box-shadow: 0 2px 8px #0001;
+	border: 5px solid #000;
+	border-radius: 20px;
+	box-shadow: 8px 8px 0 #FF00FF, 15px 15px 0 #00FFFF, 0 0 20px rgba(255, 0, 255, 0.5);
+	transform: rotate(0.3deg);
+}
+
+main h1 {
+	color: #FF1493;
+	font-size: 2.5em;
+	text-shadow: 3px 3px 0 #00FF7F, 6px 6px 0 #FFD700;
+	transform: rotate(-2deg) skew(-3deg);
+	letter-spacing: 2px;
 }

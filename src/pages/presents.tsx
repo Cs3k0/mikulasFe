@@ -1,13 +1,9 @@
 import { useState } from 'react';
 import { useDataContext } from '../dataContext';
+import styles from './listChild.module.css';
+
 
 type Material = 'wood' | 'plastic' | 'metal' | 'other';
-
-const materialOptions: Material[] = ['wood', 'plastic', 'metal', 'other'];
-
-function isMaterial(value: string): value is Material {
-    return materialOptions.includes(value as Material);
-}
 
 export function Presents() {
     const { toys, addToy, deleteToy } = useDataContext();
@@ -32,11 +28,7 @@ export function Presents() {
                 <select
                     id="material-select"
                     value={material}
-                    onChange={e => {
-                        if (isMaterial(e.target.value)) {
-                            setMaterial(e.target.value);
-                        }
-                    }}
+                    onChange={e => setMaterial(e.target.value as Material)}
                 >
                     <option value="wood">Fa</option>
                     <option value="plastic">Műanyag</option>
@@ -46,21 +38,27 @@ export function Presents() {
                 <input type="number" value={weight} onChange={e => setWeight(Number(e.target.value))} placeholder="Súly (g)" required />
                 <button type="submit">Hozzáadás</button>
             </form>
-            <ul>
-                {toys.map(toy => (
-                    <li key={toy.id}>
-                        {toy.name} ({toy.material}, {toy.weight}g)
-                        <button onClick={() => deleteToy(toy.id)}>Törlés</button>
-                    </li>
-                ))}
-            </ul>
+            <table className={styles.table}>
+                <thead>
+                    <tr>
+                        <th className={styles.th}>Név</th>
+                        <th className={styles.th}>Anyag</th>
+                        <th className={styles.th}>Súly</th>
+                        <th className={styles.th}>Törlés</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {toys.map(toy => (
+                        <tr key={toy.id}>
+                            <td className={styles.td}>{toy.name}</td>
+                            <td className={styles.td}>{toy.material}</td>
+                            <td className={styles.td}>{toy.weight}</td>
+                            <td className={styles.td}><button onClick={() => deleteToy(toy.id)}>Törlés</button></td>
+
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
         </div>
     );
-}
-
-export interface Toy {
-    id: number;
-    name: string;
-    material: Material;
-    weight: number;
 }
